@@ -1,0 +1,16 @@
+{
+  "name": "devicelab",
+  "version": "1.0.0",
+  "description": "Self-hosted cross-device website testing (BrowserStack-style)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "postinstall": "playwright install chromium webkit firefox"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.22.3",
+    "playwright": "^1.63.0"
+  }
+}

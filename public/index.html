@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeviceLab — Cross-device website testing</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◧</span> DeviceLab</div>
+    <form id="urlForm" class="urlbar">
+      <input id="urlInput" type="text" placeholder="Enter a URL to test, e.g. localhost:3000 or example.com" autocomplete="off" spellcheck="false">
+      <button type="submit" class="primary">Test</button>
+    </form>
+    <div class="modes" role="tablist">
+      <button class="mode active" data-mode="live" role="tab">Live</button>
+      <button class="mode" data-mode="shots" role="tab">Screenshots</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <input id="deviceSearch" type="search" placeholder="Search devices…">
+      <div class="presets">
+        <button data-preset="popular">Popular</button>
+        <button data-preset="phone">Phones</button>
+        <button data-preset="tablet">Tablets</button>
+        <button data-preset="desktop">Desktops</button>
+        <button data-preset="none">Clear</button>
+      </div>
+      <div id="deviceList" class="device-list"></div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <span id="selectionCount" class="muted"></span>
+        <div class="spacer"></div>
+        <div class="live-only tools">
+          <label title="When you navigate in one device, all others follow"><input type="checkbox" id="syncNav" checked> Sync navigation</label>
+          <label title="Load through DeviceLab's proxy: spoofs each device's user agent, bypasses framing blocks, captures console output"><input type="checkbox" id="useProxy" checked> Device UA proxy</label>
+          <button id="rotateAll" title="Rotate all devices">⟳ Rotate all</button>
+          <button id="reloadAll" title="Reload all devices">↻ Reload all</button>
+          <label class="zoom">Zoom <input type="range" id="zoom" min="20" max="100" value="50"><span id="zoomVal">50%</span></label>
+        </div>
+        <div class="shots-only tools hidden">
+          <label>Engine
+            <select id="engine">
+              <option value="auto">Auto (match device)</option>
+              <option value="chromium">Chromium</option>
+              <option value="webkit">WebKit (Safari)</option>
+              <option value="firefox">Firefox (Gecko)</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="fullPage"> Full page</label>
+          <label><input type="checkbox" id="landscape"> Landscape</label>
+          <span id="engineStatus" class="muted small"></span>
+          <button id="runShots" class="primary">Capture screenshots</button>
+        </div>
+      </div>
+
+      <section id="empty" class="empty">
+        <h2>Test your website across devices</h2>
+        <p>Enter a URL above, pick devices on the left, and interact with your site live — or capture
+           real-engine screenshots (Chromium, WebKit/Safari, Firefox) with automatic layout checks.</p>
+        <p class="muted small">Tip: DeviceLab runs on your machine, so <code>localhost</code> dev servers work too.</p>
+      </section>
+
+      <section id="grid" class="grid"></section>
+      <section id="shots" class="grid hidden"></section>
+    </main>
+  </div>
+
+  <template id="cardTpl">
+    <article class="card">
+      <header class="card-head">
+        <div>
+          <div class="dname"></div>
+          <div class="dmeta muted small"></div>
+        </div>
+        <div class="card-tools">
+          <button data-act="back" title="Back">←</button>
+          <button data-act="rotate" title="Rotate">⟳</button>
+          <button data-act="reload" title="Reload">↻</button>
+          <button data-act="console" title="Console" class="console-btn">⌨<span class="badge hidden"></span></button>
+          <button data-act="open" title="Open page in new tab">↗</button>
+        </div>
+      </header>
+      <div class="curl muted small"></div>
+      <div class="stage">
+        <div class="frame">
+          <div class="chrome"><span></span><span></span><span></span></div>
+          <div class="notch"></div>
+          <div class="screen"><iframe loading="lazy"></iframe></div>
+        </div>
+      </div>
+      <div class="console hidden"><div class="console-head"><b>Console</b><button data-act="clear">Clear</button></div><div class="console-body"></div></div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
